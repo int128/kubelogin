@@ -58,7 +58,7 @@ jobs:
             linux/amd64
             linux/arm64
             linux/ppc64le
-      - uses: int128/docker-build-metadata-action@a6381497ca3966672b1028349d1f38b3e81e9319 # v2.10.0
+      - uses: int128/docker-build-metadata-action@39634740885330eb17613b7c6588b2ac85e4f8ac # v2.11.0
         id: build-metadata
         with:
           tags: ${{ steps.metadata.outputs.tags }}
