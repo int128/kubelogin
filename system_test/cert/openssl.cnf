@@ -10,6 +10,12 @@ keyUsage = nonRepudiation, digitalSignature, keyEncipherment
 subjectAltName = @alt_names
 extendedKeyUsage = serverAuth
 
+[ v3_ca ]
+basicConstraints = critical,CA:TRUE
+keyUsage = critical,keyCertSign,cRLSign
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid:always,issuer
+
 [alt_names]
 DNS.1 = dex-server
 DNS.2 = dex-server:30443
