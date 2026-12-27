@@ -1,6 +1,6 @@
 module github.com/int128/kubelogin
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/chromedp/chromedp v0.16.0
