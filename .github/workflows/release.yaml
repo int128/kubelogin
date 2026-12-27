@@ -32,7 +32,7 @@ jobs:
       contents: write
     steps:
       - id: create-draft-release
-        uses: int128/create-draft-release-action@16695c9976da0463c9462d20b8265486d0951410 # v0.12.0
+        uses: int128/create-draft-release-action@e91f5662d970f232818aa602a4149b2530ce69da # v0.13.0
         with:
           dry-run: ${{ github.event_name == 'pull_request' }}
           body: |
