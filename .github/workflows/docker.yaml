@@ -40,7 +40,7 @@ jobs:
         id: metadata
         with:
           images: ghcr.io/${{ github.repository }}
-      - uses: int128/docker-build-cache-config-action@7c213417f21aecb9c6e78743e90ffd55d5fa24ad # v1.74.0
+      - uses: int128/docker-build-cache-config-action@a71f64215d144ceb6e0e2a5b42603d303543de5a # v1.75.0
         id: cache
         with:
           image: ghcr.io/${{ github.repository }}/cache
