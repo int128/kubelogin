@@ -44,6 +44,19 @@ type Setup struct {
 //go:embed setup.md
 var setupLongDescription string
 
+type setupMapFlagValue struct {
+	pflag.Value
+	args []string
+}
+
+func (v *setupMapFlagValue) Set(arg string) error {
+	if err := v.Value.Set(arg); err != nil {
+		return err
+	}
+	v.args = append(v.args, arg)
+	return nil
+}
+
 func (cmd *Setup) New() *cobra.Command {
 	var o setupOptions
 	c := &cobra.Command{
@@ -55,6 +68,12 @@ func (cmd *Setup) New() *cobra.Command {
 			var changedFlags []string
 			c.Flags().VisitAll(func(f *pflag.Flag) {
 				if !f.Changed {
+					return
+				}
+				if mapValue, ok := f.Value.(*setupMapFlagValue); ok {
+					for _, arg := range mapValue.args {
+						changedFlags = append(changedFlags, fmt.Sprintf("--%s=%s", f.Name, arg))
+					}
 					return
 				}
 				if sliceValue, ok := f.Value.(pflag.SliceValue); ok {
@@ -98,5 +117,10 @@ func (cmd *Setup) New() *cobra.Command {
 	}
 	c.Flags().SortFlags = false
 	o.addFlags(c.Flags())
+	c.Flags().VisitAll(func(f *pflag.Flag) {
+		if f.Value.Type() == "stringToString" {
+			f.Value = &setupMapFlagValue{Value: f.Value}
+		}
+	})
 	return c
 }
